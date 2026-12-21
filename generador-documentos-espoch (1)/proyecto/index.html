@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Generador oficial de documentos institucionales y académicos de la ESPOCH">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#7f1d1d">
+    <meta property="og:title" content="Generador de Documentos Oficiales - ESPOCH">
+    <meta property="og:description" content="Generador oficial de documentos institucionales y académicos de la ESPOCH">
+    <meta property="og:type" content="website">
+    <title>Generador de Documentos Oficiales - ESPOCH</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="src/config/tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 🎨 MEJORA PREMIUM: Inter para UI (look SaaS moderno) + Carlito para el documento -->
+    <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%237f1d1d'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle'%3E🦙%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#7f1d1d">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased preview-mode relative">
+
+    <!-- TOASTS -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-[100] space-y-2 no-print" role="region" aria-live="polite" aria-relevant="additions"></div>
+
+    <!-- BIENVENIDA -->
+    <div id="welcomeScreen" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-4 transition-all duration-500 opacity-100" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+        <!-- 🎨 MEJORA PREMIUM: card de bienvenida con anillo decorativo y sombra profunda -->
+        <div class="bg-white rounded-3xl shadow-lift p-8 max-w-lg w-full text-center border-t-4 border-red-700 relative overflow-hidden rise-up">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-red-50 rounded-full blur-2xl opacity-70 pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-blue-50 rounded-full blur-2xl opacity-60 pointer-events-none" aria-hidden="true"></div>
+
+            <div class="relative">
+                <div class="w-20 h-20 bg-gradient-to-br from-red-50 to-red-100 text-red-700 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-soft ring-1 ring-red-100 rotate-3 hover:rotate-0 transition-transform duration-500">
+                    <svg class="w-12 h-12 drop-shadow-sm" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <circle cx="50" cy="50" r="46" fill="#991B1B" stroke="#B91C1C" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="41" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="0.8" stroke-dasharray="2 2"/>
+                        <ellipse cx="50" cy="50" rx="33" ry="11" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9" transform="rotate(-30 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="33" ry="11" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9" transform="rotate(30 50 50)"/>
+                        <path d="M50 25 C45 33, 43 37, 46 44 C48 48, 52 48, 54 44 C57 37, 55 33, 50 25 Z" fill="#FDE047"/>
+                        <path d="M50 63 L34 56 C30 54, 28 56, 28 60 L28 72 C32 68, 44 68, 50 71 C56 68, 68 68, 72 72 L72 60 C72 56, 70 54, 66 56 Z" fill="#FFFFFF"/>
+                        <circle cx="50" cy="49" r="4" fill="#EF4444" stroke="#FFFFFF" stroke-width="1"/>
+                    </svg>
+                </div>
+                <h2 id="welcomeTitle" class="text-3xl font-black text-slate-900 mb-1 tracking-tight">¡Bienvenido!</h2>
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-red-700 mb-2">Escuela Superior Politécnica de Chimborazo</p>
+                <p class="text-xs text-slate-500 mb-7 leading-relaxed">Generador Oficial de Documentos Institucionales y Académicos</p>
+
+                <div class="text-left bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80 mb-6 space-y-3 shadow-soft">
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider" for="welcomeDocSelect">¿Qué tipo de documento deseas realizar hoy?</label>
+                    <select id="welcomeDocSelect" name="welcomeDocSelect" class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-red-600 focus:border-red-500 focus:outline-none bg-white font-medium shadow-soft">
+                        <option value="Acta">Acta de Reunión</option>
+                        <option value="Memorando">Memorando</option>
+                        <option value="Resumen">Resumen</option>
+                        <option value="Tesis">Tesis</option>
+                        <option value="Ensayo">Ensayo</option>
+                    </select>
+                </div>
+                <!-- 🎨 MEJORA PREMIUM: botón con gradiente, brillo y elevación -->
+                <button type="button" id="btnStartApp" class="w-full bg-gradient-to-b from-red-700 to-red-800 hover:from-red-600 hover:to-red-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lift hover:shadow-[0_18px_40px_-12px_rgba(185,28,28,.5)] transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer ring-1 ring-red-900/20 active:scale-[0.98]">
+                    <span>Empezar a Crear</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE BÚSQUEDA (Command Palette) -->
+    <div id="searchModal" class="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+        <!-- 🎨 MEJORA PREMIUM: modal con elevación de command palette -->
+        <div class="bg-white rounded-2xl shadow-lift w-full max-w-2xl mx-4 overflow-hidden ring-1 ring-slate-900/5 rise-up">
+            <h2 id="searchModalTitle" class="sr-only">Búsqueda en el formulario</h2>
+            <div class="flex items-center gap-2.5 p-3.5 border-b border-slate-200 bg-slate-50/60">
+                <i class="fa-solid fa-magnifying-glass text-red-700" aria-hidden="true"></i>
+                <input type="text" id="searchInput" name="searchInput" placeholder="Buscar en el formulario... (Esc para cerrar)" aria-label="Buscar en el formulario" class="flex-1 p-2 text-sm border-0 focus:outline-none bg-transparent placeholder:text-slate-400">
+                <kbd class="text-[10px] bg-white px-2 py-1 rounded-md border border-slate-300 font-mono text-slate-600 shadow-soft" aria-hidden="true">ESC</kbd>
+            </div>
+            <div id="searchResults" class="max-h-96 overflow-y-auto p-2" role="listbox" aria-label="Resultados de búsqueda"></div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <!-- 🎨 MEJORA PREMIUM: header con gradiente de 3 puntos, brillo superior y sombra profunda -->
+    <header class="bg-gradient-to-r from-red-950 via-red-800 to-red-950 text-white py-3 px-4 md:px-8 no-print shadow-[0_8px_24px_-8px_rgba(127,29,29,.5)] border-b border-red-700/40 flex flex-wrap justify-between items-center gap-3 header-glow" role="banner">
+        <div class="flex items-center space-x-3.5">
+            <!-- 🎨 MEJORA PREMIUM: logo con contenedor glassmorphism -->
+            <div class="bg-white/10 backdrop-blur-sm p-2 rounded-xl border border-white/20 shadow-inset-top flex items-center justify-center ring-1 ring-white/5">
+                <svg class="w-9 h-9 drop-shadow-sm" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <circle cx="50" cy="50" r="47" fill="#7F1D1D" stroke="#FFFFFF" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="42" fill="#991B1B" stroke="#FCA5A5" stroke-width="0.75" stroke-dasharray="2.5 2"/>
+                    <ellipse cx="50" cy="50" rx="34" ry="11" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9" transform="rotate(-30 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="34" ry="11" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9" transform="rotate(30 50 50)"/>
+                    <path d="M50 22 C45 31, 42 36, 45 43 C47 48, 53 48, 55 43 C58 36, 55 31, 50 22 Z" fill="#FBBF24"/>
+                    <path d="M50 63 L34 56 C30 54, 28 56, 28 60 L28 72 C32 68, 44 68, 50 71 C56 68, 68 68, 72 72 L72 60 C72 56, 70 54, 66 56 Z" fill="#FFFFFF"/>
+                    <circle cx="50" cy="49" r="4" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-[15px] font-extrabold tracking-tight text-white uppercase" data-i18n="appTitle">Generador de Documentos</h1>
+                    <!-- 🎨 MEJORA PREMIUM: badge ESPOCH con gradiente dorado -->
+                    <span class="bg-gradient-to-b from-white to-slate-100 text-red-900 text-[10px] font-black px-2 py-0.5 rounded-md shadow-soft tracking-wider">ESPOCH</span>
+                </div>
+                <p class="text-[11px] text-red-100/80 font-medium mt-0.5" id="subHeaderCarrera">ESPOCH - MATRIZ RIOBAMBA</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <!-- 🎨 MEJORA PREMIUM: selects y botones con hover glassmorphism refinado -->
+            <div class="flex items-center bg-white/10 hover:bg-white/15 transition rounded-lg px-2.5 py-1.5 border border-white/15 ring-1 ring-white/5">
+                <i class="fa-solid fa-globe text-red-200 text-xs mr-1.5" aria-hidden="true"></i>
+                <select id="langSelect" name="langSelect" aria-label="Seleccionar idioma" class="bg-transparent text-xs text-white focus:outline-none cursor-pointer font-medium">
+                    <option value="es" class="bg-slate-900 text-white">Español</option>
+                    <option value="en" class="bg-slate-900 text-white">English</option>
+                </select>
+            </div>
+
+            <button type="button" id="btnToggleDark" aria-label="Alternar modo oscuro" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 ring-1 ring-white/5 text-xs px-3 py-2 rounded-lg font-medium flex items-center gap-1.5 transition active:scale-95" title="Modo Oscuro (Ctrl+D)">
+                <i class="fa-solid fa-moon text-yellow-200" id="iconDark" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" id="btnOpenSearch" aria-label="Abrir búsqueda" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 ring-1 ring-white/5 text-xs px-3 py-2 rounded-lg font-medium flex items-center gap-1.5 transition active:scale-95" title="Buscar (Ctrl+K)">
+                <i class="fa-solid fa-magnifying-glass text-red-200" aria-hidden="true"></i>
+                <kbd class="text-[9px] bg-white/20 px-1.5 py-0.5 rounded font-mono" aria-hidden="true">Ctrl+K</kbd>
+            </button>
+
+            <button type="button" id="btnSaveDraftTop" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 ring-1 ring-white/5 text-xs px-3 py-2 rounded-lg font-medium flex items-center gap-1.5 transition active:scale-95">
+                <i class="fa-solid fa-floppy-disk text-red-200" aria-hidden="true"></i> <span data-i18n="btnSave">Guardar Borrador</span>
+            </button>
+            <button type="button" id="btnLoadDraftTop" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 ring-1 ring-white/5 text-xs px-3 py-2 rounded-lg font-medium flex items-center gap-1.5 transition active:scale-95">
+                <i class="fa-solid fa-folder-open text-red-200" aria-hidden="true"></i> <span data-i18n="btnLoad">Cargar Borrador</span>
+            </button>
+            <!-- 🎨 MEJORA PREMIUM: botón principal con elevación al hover -->
+            <button type="button" id="btnPrintTop" class="bg-white hover:bg-red-50 text-red-800 text-xs px-3.5 py-2 rounded-lg font-bold flex items-center gap-1.5 transition shadow-lift hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,.35)] ring-1 ring-red-900/5 active:scale-95">
+                <i class="fa-solid fa-print text-sm" aria-hidden="true"></i> <span data-i18n="btnPdf">Imprimir / Guardar PDF</span>
+            </button>
+            <label for="footerModeSelect" class="sr-only">Ubicación del pie de página en Word</label>
+            <select id="footerModeSelect" class="text-xs px-2 py-2 rounded-lg bg-white text-slate-800 border border-white/20">
+                <option value="word">Pie: abajo de cada página (footer de Word)</option>
+                <option value="document">Pie: al final del documento</option>
+            </select>
+            <button type="button" id="btnExportWord" class="bg-white hover:bg-red-50 text-red-800 text-xs px-3.5 py-2 rounded-lg font-bold flex items-center gap-1.5 transition shadow-lift">
+                <i class="fa-solid fa-file-word text-sm" aria-hidden="true"></i> <span>Exportar Word</span>
+            </button>
+            <button type="button" id="btnCursorFx" aria-pressed="false" class="bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs px-3 py-2 rounded-lg font-bold flex items-center gap-1.5 transition" title="Activar o desactivar efectos del cursor">
+                <i class="fa-solid fa-wand-magic-sparkles text-sm" aria-hidden="true"></i> <span>Cursor: sí</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6" role="main">
+
+        <!-- FORMULARIO -->
+        <!-- 🎨 MEJORA PREMIUM: card del formulario con sombra multicapa y hover sutil -->
+        <section class="lg:col-span-5 bg-white p-5 md:p-6 rounded-2xl shadow-card border border-slate-200/70 no-print max-h-[88vh] overflow-y-auto custom-scroll card-hover" aria-labelledby="formTitleHeading">
+            <div class="border-b border-slate-200 pb-3 mb-5 flex items-center justify-between">
+                <h2 id="formTitleHeading" class="text-[15px] font-bold text-slate-900 flex items-center gap-2.5 tracking-tight">
+                    <!-- 🎨 MEJORA PREMIUM: acento vertical con gradiente -->
+                    <span class="w-1 h-5 bg-gradient-to-b from-red-600 to-red-800 rounded-full inline-block" aria-hidden="true"></span>
+                    <i class="fa-solid fa-pen-to-square text-red-700" aria-hidden="true"></i>
+                    <span data-i18n="formTitle">Datos del Documento</span>
+                </h2>
+                <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 uppercase tracking-wider">Formato Oficial</span>
+            </div>
+
+            <form id="meetingForm" class="space-y-5" novalidate>
+
+                <!-- BARRA DE PROGRESO -->
+                <div class="bg-gradient-to-br from-white to-slate-50/60 p-3.5 rounded-xl border border-slate-200/80 shadow-soft" role="group" aria-label="Progreso del documento">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Progreso del Documento</span>
+                        <span class="text-[11px] font-black text-red-700 tabular-nums" id="progressPercent" aria-live="polite">0%</span>
+                    </div>
+                    <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarAria">
+                        <div class="progress-bar-fill" id="progressFill"></div>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-2" id="progressHints">Complete los campos del formulario...</p>
+                </div>
+
+                <!-- PLANTILLAS -->
+                <!-- 🎨 MEJORA PREMIUM: card de plantillas con gradiente azul y hover en botones -->
+                <div class="bg-gradient-to-br from-blue-50/80 to-white p-3.5 rounded-xl border border-blue-200/70 shadow-soft">
+                    <label class="text-[11px] font-bold text-blue-900 uppercase flex items-center gap-1.5 mb-2.5 tracking-wider">
+                        <i class="fa-solid fa-wand-magic-sparkles text-blue-700" aria-hidden="true"></i> Plantillas Rápidas
+                    </label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" data-template="consejo" class="text-[10px] bg-white hover:bg-blue-50 border border-blue-200 text-blue-800 font-bold py-2 px-2 rounded-lg transition shadow-soft hover:shadow-card hover:-translate-y-0.5 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-users" aria-hidden="true"></i> Acta de Consejo
+                        </button>
+                        <button type="button" data-template="solicitud" class="text-[10px] bg-white hover:bg-blue-50 border border-blue-200 text-blue-800 font-bold py-2 px-2 rounded-lg transition shadow-soft hover:shadow-card hover:-translate-y-0.5 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i> Memorando Solicitud
+                        </button>
+                        <button type="button" data-template="grado" class="text-[10px] bg-white hover:bg-blue-50 border border-blue-200 text-blue-800 font-bold py-2 px-2 rounded-lg transition shadow-soft hover:shadow-card hover:-translate-y-0.5 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Acta de Grado
+                        </button>
+                        <button type="button" data-template="informe" class="text-[10px] bg-white hover:bg-blue-50 border border-blue-200 text-blue-800 font-bold py-2 px-2 rounded-lg transition shadow-soft hover:shadow-card hover:-translate-y-0.5 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Informe Académico
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LOGOS -->
+                <div class="bg-gradient-to-br from-red-50/70 to-white p-3.5 rounded-xl border border-red-200/70 shadow-soft space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-[11px] font-bold text-red-900 uppercase flex items-center gap-1.5 tracking-wider">
+                            <i class="fa-solid fa-images text-red-700" aria-hidden="true"></i> Membretes Institucionales (Logos)
+                        </label>
+                        <button type="button" id="btnRestoreApartados" class="text-[10px] text-red-700 hover:text-red-900 font-bold underline hidden">Restaurar Apartados Ocultos</button>
+                    </div>
+
+                    <div id="apartadoHeaderLogo" class="p-3 bg-white rounded-xl border border-red-100/80 shadow-soft relative group hover:shadow-card transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold text-slate-800 flex items-center gap-1">
+                                <i class="fa-solid fa-landmark text-red-700 text-xs" aria-hidden="true"></i> 1. Logo ESPOCH
+                            </span>
+                            <div class="flex items-center gap-1">
+                                <button type="button" data-remove="headerImg" aria-label="Quitar logo ESPOCH" class="text-[11px] text-red-600 hover:text-red-800 font-bold px-1.5 py-0.5 rounded-md hover:bg-red-50 flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i> <span>Quitar</span>
+                                </button>
+                                <button type="button" data-hide="apartadoHeaderLogo" aria-label="Ocultar apartado de logo ESPOCH" class="text-slate-400 hover:text-red-600 text-xs px-1 transition"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                        <input type="file" id="fileHeaderImg" name="fileHeaderImg" accept="image/*" aria-label="Subir logo ESPOCH" class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-gradient-to-b file:from-red-700 file:to-red-800 file:text-white hover:file:from-red-600 hover:file:to-red-700 file:shadow-soft cursor-pointer w-full">
+                        <div class="mt-2 flex items-center gap-2">
+                            <label for="widthHeaderImg" class="text-[11px] font-bold text-slate-700">Ancho (cm)</label>
+                            <input type="number" id="widthHeaderImg" data-logo="headerImg" step="0.1" min="0.1" max="17" inputmode="decimal" aria-label="Ancho en centímetros de el logo ESPOCH" class="w-20 p-1.5 text-xs border border-slate-300 rounded-lg">
+                            <span class="text-[10px] text-slate-500">máx. 17 cm · el alto se ajusta solo</span>
+                        </div>
+                    </div>
+
+                    <div id="apartadoFacultyLogo" class="p-3 bg-white rounded-xl border border-red-100/80 shadow-soft relative group hover:shadow-card transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold text-slate-800 flex items-center gap-1">
+                                <i class="fa-solid fa-graduation-cap text-red-700 text-xs" aria-hidden="true"></i> 2. Logo Facultad o Carrera
+                            </span>
+                            <div class="flex items-center gap-1">
+                                <button type="button" data-remove="facultyImg" aria-label="Quitar logo de facultad" class="text-[11px] text-red-600 hover:text-red-800 font-bold px-1.5 py-0.5 rounded-md hover:bg-red-50 flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i> <span>Quitar</span>
+                                </button>
+                                <button type="button" data-hide="apartadoFacultyLogo" aria-label="Ocultar apartado de logo facultad" class="text-slate-400 hover:text-red-600 text-xs px-1 transition"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                        <input type="file" id="fileFacultyImg" name="fileFacultyImg" accept="image/*" aria-label="Subir logo facultad o carrera" class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-gradient-to-b file:from-slate-700 file:to-slate-900 file:text-white hover:file:from-slate-600 hover:file:to-slate-800 file:shadow-soft cursor-pointer w-full">
+                        <div class="mt-2 flex items-center gap-2">
+                            <label for="widthFacultyImg" class="text-[11px] font-bold text-slate-700">Ancho (cm)</label>
+                            <input type="number" id="widthFacultyImg" data-logo="facultyImg" step="0.1" min="0.1" max="17" inputmode="decimal" aria-label="Ancho en centímetros de el logo de facultad" class="w-20 p-1.5 text-xs border border-slate-300 rounded-lg">
+                            <span class="text-[10px] text-slate-500">máx. 17 cm · el alto se ajusta solo</span>
+                        </div>
+                    </div>
+
+                    <div id="apartadoFooterLogo" class="p-3 bg-white rounded-xl border border-red-100/80 shadow-soft relative group hover:shadow-card transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold text-slate-800 flex items-center gap-1">
+                                <i class="fa-solid fa-shoe-prints text-red-700 text-xs" aria-hidden="true"></i> 3. Pie de Página
+                            </span>
+                            <div class="flex items-center gap-1">
+                                <button type="button" data-remove="footerImg" aria-label="Quitar pie de página" class="text-[11px] text-red-600 hover:text-red-800 font-bold px-1.5 py-0.5 rounded-md hover:bg-red-50 flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i> <span>Quitar</span>
+                                </button>
+                                <button type="button" data-hide="apartadoFooterLogo" aria-label="Ocultar apartado pie de página" class="text-slate-400 hover:text-red-600 text-xs px-1 transition"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                        <input type="file" id="fileFooterImg" name="fileFooterImg" accept="image/*" aria-label="Subir pie de página" class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-gradient-to-b file:from-slate-600 file:to-slate-800 file:text-white hover:file:from-slate-500 hover:file:to-slate-700 file:shadow-soft cursor-pointer w-full">
+                        <div class="mt-2 flex items-center gap-2">
+                            <label for="widthFooterImg" class="text-[11px] font-bold text-slate-700">Ancho (cm)</label>
+                            <input type="number" id="widthFooterImg" data-logo="footerImg" step="0.1" min="0.1" max="17" inputmode="decimal" aria-label="Ancho en centímetros de el pie de página" class="w-20 p-1.5 text-xs border border-slate-300 rounded-lg">
+                            <span class="text-[10px] text-slate-500">máx. 17 cm · el alto se ajusta solo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRABACIÓN -->
+                <div id="audioRecorderPanel" class="bg-gradient-to-br from-slate-50 to-red-50/40 p-3.5 rounded-xl border border-red-200/70 shadow-soft space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-[11px] font-bold text-red-900 uppercase flex items-center gap-1.5 tracking-wider">
+                            <i class="fa-solid fa-microphone-lines text-red-700" aria-hidden="true"></i> Grabación y Transcripción
+                        </label>
+                        <span id="recLangBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 ring-1 ring-slate-300/50">Auto ES/EN</span>
+                    </div>
+                    <div>
+                        <label for="recLangSelect" class="block text-[10px] font-bold text-slate-600 uppercase mb-1 tracking-wider">Idioma:</label>
+                        <select id="recLangSelect" name="recLangSelect" class="w-full p-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none bg-white font-medium">
+                            <option value="es-ES">Español (España) - es-ES</option>
+                            <option value="es-EC">Español (Ecuador) - es-EC</option>
+                            <option value="es-MX">Español (México) - es-MX</option>
+                            <option value="en-US">English (US) - en-US</option>
+                            <option value="en-GB">English (UK) - en-GB</option>
+                            <option value="auto">Detección automática (recomendado)</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="btnStartRec" class="col-span-2 bg-gradient-to-b from-red-700 to-red-800 hover:from-red-600 hover:to-red-700 text-white font-bold py-2.5 px-3 rounded-lg shadow-lift hover:shadow-[0_12px_28px_-8px_rgba(185,28,28,.45)] transition-all flex items-center justify-center gap-1.5 text-xs disabled:opacity-50 disabled:cursor-not-allowed ring-1 ring-red-900/20 active:scale-[0.98]">
+                            <i class="fa-solid fa-microphone" aria-hidden="true"></i> <span id="btnRecLabel">Iniciar Grabación</span>
+                        </button>
+                        <button type="button" id="btnStopRec" class="bg-gradient-to-b from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 text-white font-bold py-2.5 px-3 rounded-lg shadow-soft transition-all flex items-center justify-center gap-1.5 text-xs disabled:opacity-50 disabled:cursor-not-allowed ring-1 ring-slate-900/20 active:scale-[0.98]" disabled>
+                            <i class="fa-solid fa-stop" aria-hidden="true"></i> <span>Detener</span>
+                        </button>
+                    </div>
+                    <div id="recStatus" class="hidden items-center gap-2 text-xs text-slate-700 bg-white p-2 rounded-lg border border-slate-200 shadow-soft" role="status" aria-live="polite">
+                        <span class="w-2.5 h-2.5 bg-red-600 rounded-full rec-pulse shadow-[0_0_8px_rgba(220,38,38,.6)]" aria-hidden="true"></span>
+                        <span id="recStatusText">Escuchando...</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="liveTranscript" class="block text-[10px] font-bold text-slate-600 uppercase tracking-wider">Transcripción en vivo:</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="btnCopyTranscript" class="text-[10px] text-blue-700 hover:text-blue-900 font-bold underline hidden">
+                                    <i class="fa-solid fa-copy" aria-hidden="true"></i> Copiar
+                                </button>
+                                <button type="button" id="btnClearTranscript" class="text-[10px] text-red-600 hover:text-red-800 font-bold underline hidden">
+                                    <i class="fa-solid fa-eraser" aria-hidden="true"></i> Limpiar
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="liveTranscript" name="liveTranscript" rows="4" class="w-full p-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none bg-white" placeholder="Aquí aparecerá la transcripción de tu voz..."></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btnInsertToDesarrollo" class="bg-gradient-to-b from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold py-2 px-3 rounded-lg shadow-soft hover:shadow-card transition-all flex items-center justify-center gap-1.5 text-xs disabled:opacity-50 ring-1 ring-emerald-900/20 active:scale-[0.98]" disabled>
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i> <span>Insertar en Desarrollo</span>
+                        </button>
+                        <button type="button" id="btnInsertToReferencias" class="bg-gradient-to-b from-indigo-700 to-indigo-800 hover:from-indigo-600 hover:to-indigo-700 text-white font-bold py-2 px-3 rounded-lg shadow-soft hover:shadow-card transition-all flex items-center justify-center gap-1.5 text-xs disabled:opacity-50 ring-1 ring-indigo-900/20 active:scale-[0.98]" disabled>
+                            <i class="fa-solid fa-book" aria-hidden="true"></i> <span>Insertar en Referencias</span>
+                        </button>
+                    </div>
+                    <p class="text-[10px] text-slate-400 italic">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Usa <strong>Chrome, Edge o Safari</strong>. Requiere internet.
+                    </p>
+                </div>
+
+                <!-- SEDE -->
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="sedeSelect" data-i18n="lblSede">Sede / Campus</label>
+                    <select id="sedeSelect" name="sedeSelect" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none bg-slate-50 font-bold text-slate-800">
+                        <option value="MATRIZ - RIOBAMBA">MATRIZ (RIOBAMBA)</option>
+                        <option value="SEDE ORELLANA">SEDE ORELLANA</option>
+                        <option value="SEDE MORONA SANTIAGO">SEDE MORONA SANTIAGO</option>
+                    </select>
+                </div>
+
+                <div id="facultadContainer">
+                    <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="facultadSelect">Facultad</label>
+                    <select id="facultadSelect" name="facultadSelect" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none bg-white font-semibold text-slate-800">
+                        <option value="Facultad de Administración de Empresas">Facultad de Administración de Empresas</option>
+                        <option value="Facultad de Ciencias">Facultad de Ciencias</option>
+                        <option value="Facultad de Ciencias Pecuarias">Facultad de Ciencias Pecuarias</option>
+                        <option value="Facultad de Informática y Electrónica">Facultad de Informática y Electrónica</option>
+                        <option value="Facultad de Mecánica">Facultad de Mecánica</option>
+                        <option value="Facultad de Recursos Naturales">Facultad de Recursos Naturales</option>
+                        <option value="Facultad de Salud Pública">Facultad de Salud Pública</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="carreraSelect" data-i18n="lblCarrera">Carrera</label>
+                    <select id="carreraSelect" name="carreraSelect" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none bg-white font-medium text-slate-800"></select>
+                </div>
+
+                <!-- TIPO DOC -->
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="tipoDocSelect" data-i18n="lblTipoDoc">Tipo de Documento</label>
+                    <select id="tipoDocSelect" name="tipoDocSelect" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none font-medium">
+                        <option value="Acta">Acta de Reunión</option>
+                        <option value="Memorando">Memorando</option>
+                        <option value="Resumen">Resumen</option>
+                        <option value="Tesis">Tesis</option>
+                        <option value="Ensayo">Ensayo</option>
+                    </select>
+                </div>
+
+                <!-- CÓDIGO -->
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="actaCodigo" data-i18n="lblCodigo">Código / N.°</label>
+                    <input type="text" id="actaCodigo" name="actaCodigo" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" value="01_ CC-2026-1625-O">
+                </div>
+
+                <!-- PERIODO -->
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="periodoAcademico" data-i18n="lblPeriodo">Periodo Académico</label>
+                    <input type="text" id="periodoAcademico" name="periodoAcademico" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" value="SEPTIEMBRE 2026 – FEBRERO 2027">
+                </div>
+
+                <!-- MEMORANDO -->
+                <div id="fieldsMemorando" class="hidden space-y-3 border-t border-slate-200 pt-3">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="memoPara" data-i18n="lblPara">Para (Destinatario)</label>
+                        <input type="text" id="memoPara" name="memoPara" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" placeholder="Ing. Juan Pérez - Director de Carrera">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="memoDe" data-i18n="lblDe">De (Remitente)</label>
+                        <input type="text" id="memoDe" name="memoDe" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" placeholder="Ing. María López - Docente">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="memoAsunto" data-i18n="lblAsunto">Asunto</label>
+                        <input type="text" id="memoAsunto" name="memoAsunto" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" placeholder="Informe mensual de actividades">
+                    </div>
+                </div>
+
+                <!-- ACTA -->
+                <div id="fieldsActa" class="space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="tipoSesion" data-i18n="lblTipoSesion">Tipo de Sesión</label>
+                            <select id="tipoSesion" name="tipoSesion" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none">
+                                <option value="Ordinaria">Ordinaria</option>
+                                <option value="Extraordinaria">Extraordinaria</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="lugar" data-i18n="lblLugar">Lugar</label>
+                            <input type="text" id="lugar" name="lugar" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" value="Laboratorio 02">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="fecha" data-i18n="lblFecha">Fecha</label>
+                            <input type="date" id="fecha" name="fecha" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="horaInicio" data-i18n="lblHoraInicio">Hora Inicio</label>
+                            <input type="text" id="horaInicio" name="horaInicio" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" value="09h00">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="horaFin" data-i18n="lblHoraFin">Hora Fin</label>
+                            <input type="text" id="horaFin" name="horaFin" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" value="10h00">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider" for="convocatoria" data-i18n="lblConvocatoria">Convocatoria (Oficio Nro.)</label>
+                            <button type="button" id="btnClearConvocatoria" class="text-[10px] text-red-600 hover:text-red-800 font-semibold transition">
+                                <i class="fa-solid fa-eraser" aria-hidden="true"></i> Limpiar
+                            </button>
+                        </div>
+                        <input type="text" id="convocatoria" name="convocatoria" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" value="Oficio Nro. ESPOCH-DSMS:CC-2026-1625-O, de fecha 18 de septiembre de 2026">
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-3">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-[10px] font-bold text-slate-700 uppercase tracking-wider" data-i18n="lblOrdenDia">1. Orden del Día</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="btnClearOrden" class="text-xs text-slate-400 hover:text-red-600 font-semibold transition">Vaciar</button>
+                                <button type="button" id="btnAddOrden" class="text-xs text-red-700 hover:text-red-800 font-bold transition" data-i18n="btnAddPoint">+ Agregar Punto</button>
+                            </div>
+                        </div>
+                        <div id="ordenContainer" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- DESARROLLO -->
+                <div class="border-t border-slate-200 pt-3">
+                    <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" id="lblCuerpoDoc" for="desarrollo" data-i18n="lblCuerpoDoc">2. Desarrollo / Contenido</label>
+                    <textarea id="desarrollo" name="desarrollo" rows="5" aria-describedby="wordCountInfo" class="w-full p-3 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none leading-relaxed" placeholder="Escriba aquí el contenido del documento..."></textarea>
+                    <div class="flex items-center justify-between mt-1.5 text-[10px] text-slate-500" id="wordCountInfo">
+                        <div class="flex items-center gap-3">
+                            <span><i class="fa-solid fa-font text-slate-400 mr-1" aria-hidden="true"></i><span id="wordCount">0</span> palabras</span>
+                            <span><i class="fa-solid fa-text-width text-slate-400 mr-1" aria-hidden="true"></i><span id="charCount">0</span> caracteres</span>
+                            <span><i class="fa-regular fa-clock text-slate-400 mr-1" aria-hidden="true"></i>~<span id="readTime">0</span> min lectura</span>
+                        </div>
+                        <span id="wordCountBadge" class="font-bold text-slate-400">Vacío</span>
+                    </div>
+                </div>
+
+                <!-- ASUNTOS VARIOS -->
+                <div id="fieldsAsuntosVarios" class="border-t border-slate-200 pt-3">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider" for="asuntosVarios" data-i18n="lblAsuntosVarios">3. Asuntos Varios</label>
+                        <button type="button" id="btnClearAsuntos" class="text-[10px] text-red-600 hover:text-red-800 font-semibold transition">
+                            <i class="fa-solid fa-eraser" aria-hidden="true"></i> Limpiar
+                        </button>
+                    </div>
+                    <textarea id="asuntosVarios" name="asuntosVarios" rows="2" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" placeholder="Asuntos varios tratados en la sesión..."></textarea>
+                </div>
+
+                <!-- HORA CIERRE -->
+                <div id="fieldsHoraCierre" class="border-t border-slate-200 pt-3">
+                    <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider" for="horaCierre" data-i18n="lblHoraCierre">4. Hora Cierre de la Reunión</label>
+                    <input type="text" id="horaCierre" name="horaCierre" autocomplete="off" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" value="10h00">
+                </div>
+
+                <!-- REFERENCIAS -->
+                <div id="fieldsTesis" class="hidden border-t border-slate-200 pt-3 space-y-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider" for="referenciasText" data-i18n="lblReferencias">Referencias Bibliográficas</label>
+                            <button type="button" id="btnClearRefs" class="text-[10px] text-red-600 hover:text-red-800 font-semibold transition">
+                                <i class="fa-solid fa-eraser" aria-hidden="true"></i> Limpiar
+                            </button>
+                        </div>
+                        <textarea id="referenciasText" name="referenciasText" rows="4" class="w-full p-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none" placeholder="Ingrese las referencias (una por línea)..."></textarea>
+                    </div>
+
+                    <!-- VERIFICADOR CROSSREF -->
+                    <div class="bg-gradient-to-br from-red-50/80 to-white border border-red-200/70 rounded-xl p-3.5 text-xs space-y-3 shadow-soft">
+                        <div class="flex items-center justify-between border-b border-red-100 pb-2">
+                            <div class="font-bold text-red-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-red-700" aria-hidden="true"></i>
+                                <span>Verificador Académico CrossRef</span>
+                            </div>
+                            <span class="text-[10px] bg-gradient-to-b from-red-700 to-red-800 text-white font-bold px-2 py-0.5 rounded-full shadow-soft ring-1 ring-red-900/20">
+                                <i class="fa-solid fa-circle-check text-[8px] mr-0.5" aria-hidden="true"></i> API Oficial
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">
+                            <i class="fa-solid fa-info-circle text-red-600 mr-1" aria-hidden="true"></i>
+                            Contrasta cada referencia con más de <strong>150 millones de publicaciones</strong> en CrossRef.
+                        </p>
+                        <div id="crossrefStats" class="hidden grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-white rounded-lg border border-slate-200 p-2 shadow-soft">
+                                <div id="statTotal" class="text-lg font-black text-slate-800 tabular-nums">0</div>
+                                <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Analizadas</div>
+                            </div>
+                            <div class="bg-white rounded-lg border border-emerald-200 p-2 shadow-soft">
+                                <div id="statFound" class="text-lg font-black text-emerald-700 tabular-nums">0</div>
+                                <div class="text-[9px] font-bold text-emerald-600 uppercase tracking-wider">Verificadas</div>
+                            </div>
+                            <div class="bg-white rounded-lg border border-amber-200 p-2 shadow-soft">
+                                <div id="statNotFound" class="text-lg font-black text-amber-700 tabular-nums">0</div>
+                                <div class="text-[9px] font-bold text-amber-600 uppercase tracking-wider">Sin coincidir</div>
+                            </div>
+                        </div>
+                        <button type="button" id="btnVerifyRefs" class="w-full bg-gradient-to-b from-red-700 to-red-800 hover:from-red-600 hover:to-red-700 text-white font-bold py-2 px-3 rounded-lg shadow-soft hover:shadow-card transition-all flex items-center justify-center gap-1.5 text-xs disabled:opacity-60 ring-1 ring-red-900/20 active:scale-[0.98]">
+                            <i class="fa-solid fa-magnifying-glass" id="verifyIcon" aria-hidden="true"></i>
+                            <span id="verifyBtnText">Verificar Referencias con CrossRef</span>
+                        </button>
+                        <div id="verificationStatus" class="hidden space-y-2" aria-live="polite"></div>
+                    </div>
+
+                    <!-- MINI-AYUDANTE -->
+                    <div class="bg-gradient-to-b from-slate-50 to-red-50/30 border border-slate-200/70 rounded-xl p-3.5 text-xs space-y-3 shadow-soft">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-graduation-cap text-red-700 text-sm" aria-hidden="true"></i>
+                                <span>Mini-Ayudante de Normas y Citas</span>
+                            </div>
+                            <span class="text-[10px] font-bold bg-red-100 text-red-800 px-2 py-0.5 rounded-full border border-red-200">Corrector en Vivo</span>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1 tracking-wider">1. Selecciona la Norma:</label>
+                            <div class="grid grid-cols-5 gap-1">
+                                <button type="button" data-norma="iso690" class="norma-btn py-1 px-1 bg-red-700 text-white rounded font-bold text-[11px] transition text-center shadow-soft active:scale-95">ISO 690</button>
+                                <button type="button" data-norma="apa" class="norma-btn py-1 px-1 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded font-bold text-[11px] transition text-center active:scale-95">APA 7ª</button>
+                                <button type="button" data-norma="ieee" class="norma-btn py-1 px-1 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded font-bold text-[11px] transition text-center active:scale-95">IEEE</button>
+                                <button type="button" data-norma="vancouver" class="norma-btn py-1 px-1 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded font-bold text-[11px] transition text-center active:scale-95">Vancouver</button>
+                                <button type="button" data-norma="chicago" class="norma-btn py-1 px-1 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded font-bold text-[11px] transition text-center active:scale-95">Chicago</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="tipoRecursoSelect" class="block text-[10px] font-bold text-slate-600 uppercase mb-1 tracking-wider">2. Tipo de recurso:</label>
+                            <select id="tipoRecursoSelect" name="tipoRecursoSelect" class="w-full p-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none bg-white font-medium text-slate-800">
+                                <option value="libros_impresos">Libros impresos</option>
+                                <option value="revista">Revista</option>
+                                <option value="libros_electronicos">Libros electrónicos</option>
+                                <option value="capitulos_libros">Capítulos de libros</option>
+                                <option value="diccionarios_enciclopedias">Diccionarios y enciclopedias</option>
+                                <option value="articulos_journals">Artículos de journals</option>
+                                <option value="articulos_prensa">Artículos de prensa</option>
+                                <option value="revistas_divulgacion">Revistas de divulgación</option>
+                                <option value="paginas_web">Páginas web</option>
+                                <option value="articulos_blogs">Artículos en blogs</option>
+                                <option value="material_audiovisual">Material audiovisual</option>
+                                <option value="documentos_legales">Documentos legales</option>
+                                <option value="informes_literatura_gris">Informes y literatura gris</option>
+                                <option value="trabajos_academicos">Trabajos académicos</option>
+                            </select>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1.5 shadow-soft">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase text-red-800 flex items-center gap-1 tracking-wider">
+                                    <i class="fa-solid fa-receipt" aria-hidden="true"></i> Estructura Oficial:
+                                </span>
+                                <button type="button" id="btnUseExample" class="text-[10px] text-blue-700 hover:text-blue-900 font-bold underline flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-copy" aria-hidden="true"></i> Cargar ejemplo
+                                </button>
+                            </div>
+                            <div id="citationTemplateDisplay" class="text-[11px] font-mono bg-slate-50 p-2 rounded border border-slate-200 text-slate-800 break-words"></div>
+                            <div id="citationExampleDisplay" class="text-[11px] italic text-slate-600 pl-2 border-l-2 border-red-500"></div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <label for="interactiveCitationInput" class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider">3. Escribe tu cita:</label>
+                                <span id="validatorBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700" aria-live="polite">Escribe algo...</span>
+                            </div>
+                            <textarea id="interactiveCitationInput" name="interactiveCitationInput" rows="3" class="w-full p-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:outline-none bg-white font-mono" placeholder="Escribe aquí tu referencia..."></textarea>
+                            <div id="liveFeedbackContainer" class="p-2.5 rounded-lg bg-white border border-slate-200 space-y-1 text-[11px] shadow-soft" aria-live="polite">
+                                <p class="text-slate-400 italic">Escribe en el cuadro superior. El asistente analizará tu cita.</p>
+                            </div>
+                            <div class="flex gap-2 pt-1">
+                                <button type="button" id="btnAutoCorregir" class="flex-1 bg-gradient-to-b from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold py-1.5 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition shadow-soft hover:shadow-card ring-1 ring-amber-900/20 active:scale-[0.98]">
+                                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> <span>Auto-Corregir</span>
+                                </button>
+                                <button type="button" id="btnInsertRef" class="flex-1 bg-gradient-to-b from-red-700 to-red-800 hover:from-red-600 hover:to-red-700 text-white font-bold py-1.5 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition shadow-soft hover:shadow-card ring-1 ring-red-900/20 active:scale-[0.98]">
+                                    <i class="fa-solid fa-plus" aria-hidden="true"></i> <span>Insertar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FIRMANTES -->
+                <div class="border-t border-slate-200 pt-3">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-[10px] font-bold text-slate-700 uppercase tracking-wider" data-i18n="lblFirmantes">5. Firmantes / Responsables</label>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btnClearFirmantes" class="text-xs text-slate-400 hover:text-red-600 font-semibold transition">Vaciar</button>
+                            <button type="button" id="btnAddFirmante" class="text-xs text-red-700 hover:text-red-800 font-bold transition" data-i18n="btnAddFirmante">+ Agregar Firmante</button>
+                        </div>
+                    </div>
+                    <div id="firmantesContainer" class="space-y-2"></div>
+                </div>
+
+                <!-- ESTADÍSTICAS -->
+                <div class="bg-gradient-to-br from-slate-50 to-red-50/40 p-3.5 rounded-xl border border-slate-200/70 text-xs shadow-soft">
+                    <label class="text-[10px] font-bold text-slate-700 uppercase flex items-center gap-1.5 mb-2.5 tracking-wider">
+                        <i class="fa-solid fa-chart-line text-red-700" aria-hidden="true"></i> Estadísticas del Documento
+                    </label>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <i class="fa-solid fa-file-lines text-red-600" aria-hidden="true"></i>
+                            <span>Secciones: <strong id="statSections" class="text-slate-900 tabular-nums">0</strong></span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <i class="fa-solid fa-users text-red-600" aria-hidden="true"></i>
+                            <span>Firmantes: <strong id="statSigners" class="text-slate-900 tabular-nums">0</strong></span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <i class="fa-solid fa-book text-red-600" aria-hidden="true"></i>
+                            <span>Referencias: <strong id="statRefs" class="text-slate-900 tabular-nums">0</strong></span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <i class="fa-regular fa-clock text-red-600" aria-hidden="true"></i>
+                            <span>Editado: <strong id="statEdited" class="text-slate-900">-</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- COLUMNA DERECHA: CONTROLES + VISTA PREVIA -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+
+            <!-- CONTROLES DE VISTA PREVIA -->
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200/70 shadow-soft overflow-x-auto">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-slate-700 uppercase mr-1 tracking-wider">Zoom:</span>
+                    <button type="button" data-zoom="50" aria-label="Zoom al 50 por ciento" class="zoom-btn text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-md transition active:scale-95">50%</button>
+                    <button type="button" data-zoom="75" aria-label="Zoom al 75 por ciento" class="zoom-btn text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-md transition active:scale-95">75%</button>
+                    <button type="button" data-zoom="100" aria-label="Zoom al 100 por ciento" class="zoom-btn text-[10px] bg-gradient-to-b from-red-700 to-red-800 text-white font-bold px-2.5 py-1 rounded-md transition shadow-soft active:scale-95">100%</button>
+                    <button type="button" data-zoom="125" aria-label="Zoom al 125 por ciento" class="zoom-btn text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-md transition active:scale-95">125%</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" id="btnSpeak" aria-label="Leer documento en voz alta" class="text-[10px] bg-gradient-to-b from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 shadow-soft active:scale-95 ring-1 ring-emerald-900/20">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i> <span>Leer</span>
+                    </button>
+                    <button type="button" id="btnPauseSpeak" aria-label="Pausar o reanudar lectura" class="text-[10px] bg-gradient-to-b from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 text-white font-bold px-2.5 py-1.5 rounded-lg transition hidden shadow-soft active:scale-95">
+                        <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" id="btnStopSpeak" aria-label="Detener lectura" class="text-[10px] bg-gradient-to-b from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 text-white font-bold px-2.5 py-1.5 rounded-lg transition hidden shadow-soft active:scale-95">
+                        <i class="fa-solid fa-stop" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISTA PREVIA -->
+            <!-- 🎨 MEJORA PREMIUM: "stage" ambientado + sombra de papel multicapa -->
+            <div class="overflow-hidden preview-stage">
+                <section class="bg-white p-8 md:p-12 rounded-xl paper-shadow border border-slate-200/60 min-h-[88vh] flex flex-col justify-between document-card doc-font" id="documentoOutput" aria-label="Vista previa del documento">
+                    <div>
+                        <div class="header-img-container print-header-footer mb-6 text-left border-b border-slate-200 pb-4">
+                            <div class="flex items-center gap-3.5">
+                                <img id="headerImg" src="" alt="Logo ESPOCH" class="logo logo-header object-contain hidden" decoding="async">
+                                <div id="logoDivider" class="h-16 w-[1.5px] bg-slate-300 hidden" aria-hidden="true"></div>
+                                <img id="facultyImg" src="" alt="Logo Facultad" class="logo logo-faculty object-contain hidden" decoding="async">
+                            </div>
+                        </div>
+
+                        <div class="text-center mb-6">
+                            <h2 class="text-lg font-black uppercase tracking-wide text-slate-900" id="docHeaderCarrera">ESCUELA SUPERIOR POLITÉCNICA DE CHIMBORAZO</h2>
+                            <h3 class="text-xs font-bold uppercase text-slate-600 tracking-wider mt-0.5" id="docHeaderSub">MATRIZ - RIOBAMBA</h3>
+                            <h3 class="text-sm font-bold uppercase text-slate-800 mt-1" id="docHeaderFacultad">FACULTAD DE INFORMÁTICA Y ELECTRÓNICA</h3>
+                            <h4 class="text-xs font-bold uppercase text-red-700 mt-1 tracking-wide" id="docHeaderCarreraTitle">CARRERA DE INGENIERÍA EN TECNOLOGÍAS DE LA INFORMACIÓN</h4>
+                            <!-- 🎨 MEJORA PREMIUM: placa del título con gradiente y sombra -->
+                            <div class="inline-block bg-gradient-to-b from-slate-50 to-white border border-slate-300 rounded-lg px-5 py-2 mt-3 shadow-soft">
+                                <span class="font-bold uppercase text-sm text-slate-800" id="docMainTitle">ACTA DE REUNIÓN N.° 01_ CC-2026-1625-O</span>
+                            </div>
+                        </div>
+
+                        <div id="docBodyContent" class="space-y-4 text-sm leading-relaxed text-slate-800"></div>
+                    </div>
+
+                    <!-- QR -->
+                    <div class="no-print flex justify-center my-4">
+                        <div class="qr-container">
+                            <div id="qrcode" class="w-24 h-24 flex items-center justify-center text-slate-400 text-[10px]" aria-label="Código QR de verificación digital"></div>
+                            <p class="text-[8px] text-center text-slate-500 mt-1.5 font-medium tracking-wide">Verificación digital</p>
+                        </div>
+                    </div>
+
+                    <div class="footer-img-container print-header-footer mt-8 border-t border-slate-200 pt-4 text-center" id="footerContainer">
+                        <img id="footerImg" src="" alt="Pie de Página" class="logo logo-footer mx-auto mb-2 object-contain hidden" decoding="async">
+                        <p class="text-[10px] text-slate-500 font-medium" id="docFooterText">Escuela Superior Politécnica de Chimborazo - Matriz Riobamba</p>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Scripts: el orden importa (config → datos → servicios → módulos → asistente → app). Ver docs/arquitectura.md -->
+    <!-- Configuración -->
+    <script src="src/config/app-config.js" defer></script>
+    <script src="src/config/assistant-config.js" defer></script>
+    <!-- Datos estáticos (catálogos, normas de citación, conocimiento del asistente) -->
+    <script src="src/data/academic-structure.js" defer></script>
+    <script src="src/data/i18n.js" defer></script>
+    <script src="src/data/document-templates.js" defer></script>
+    <script src="src/data/citations/iso690.js" defer></script>
+    <script src="src/data/citations/apa.js" defer></script>
+    <script src="src/data/citations/ieee.js" defer></script>
+    <script src="src/data/citations/vancouver.js" defer></script>
+    <script src="src/data/citations/chicago.js" defer></script>
+    <script src="src/data/assistant/sources.js" defer></script>
+    <script src="src/data/assistant/platform-kb.js" defer></script>
+    <script src="src/data/assistant/document-sheets.js" defer></script>
+    <script src="src/data/assistant/expert-knowledge.js" defer></script>
+    <!-- Servicios (almacenamiento local y conexiones externas) -->
+    <script src="src/services/storage-service.js" defer></script>
+    <script src="src/services/translation-service.js" defer></script>
+    <script src="src/services/citation-service.js" defer></script>
+    <script src="src/services/crossref-service.js" defer></script>
+    <script src="src/services/wikipedia-service.js" defer></script>
+    <script src="src/services/assistant-cloud-service.js" defer></script>
+    <!-- Módulos funcionales -->
+    <script src="src/modules/citation-validator.js" defer></script>
+    <script src="src/modules/citation-helper.js" defer></script>
+    <script src="src/modules/reference-verifier.js" defer></script>
+    <script src="src/modules/voice-recorder.js" defer></script>
+    <script src="src/modules/drafts.js" defer></script>
+    <script src="src/modules/autosave.js" defer></script>
+    <script src="src/modules/templates.js" defer></script>
+    <script src="src/modules/logos.js" defer></script>
+    <script src="src/modules/export-word.js" defer></script>
+    <script src="src/modules/cursor-fx.js" defer></script>
+    <!-- Funciones de interfaz -->
+    <script src="src/modules/ui/dark-mode.js" defer></script>
+    <script src="src/modules/ui/word-counter.js" defer></script>
+    <script src="src/modules/ui/progress-tracker.js" defer></script>
+    <script src="src/modules/ui/zoom-control.js" defer></script>
+    <script src="src/modules/ui/global-search.js" defer></script>
+    <script src="src/modules/ui/text-to-speech.js" defer></script>
+    <script src="src/modules/ui/qr-generator.js" defer></script>
+    <script src="src/modules/ui/document-stats.js" defer></script>
+    <!-- Asistente virtual -->
+    <script src="src/modules/assistant/assistant.js" defer></script>
+    <script src="src/modules/assistant/assistant-brain.js" defer></script>
+    <!-- Núcleo de la aplicación (debe ir al final) -->
+    <script src="src/app.js" defer></script>
+    <script>if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+</body>
+</html>

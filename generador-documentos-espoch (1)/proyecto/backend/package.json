@@ -1,0 +1,10 @@
+{
+  "name": "espoch-docs-backend",
+  "private": true,
+  "description": "Cloudflare Worker (ES module) que protege la clave de la API de Claude. El frontend no tiene paso de compilación.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}

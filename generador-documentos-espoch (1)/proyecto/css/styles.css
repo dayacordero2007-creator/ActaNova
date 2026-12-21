@@ -1,0 +1,216 @@
+    /* 🎨 MEJORA PREMIUM: tipografía base Inter para UI, Carlito para documento */
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    .doc-font { font-family: 'Carlito', 'Calibri', 'Segoe UI', Arial, sans-serif; }
+
+    @page { size: A4; margin: 2.2cm 2.0cm 2.2cm 2.0cm; }
+    .print-header-footer { display: none; }
+    .preview-mode .print-header-footer { display: block; }
+
+    /* 🎨 MEJORA PREMIUM: focus visible con glow suave en lugar de outline plano */
+    *:focus-visible {
+        outline: 2px solid #b91c1c;
+        outline-offset: 2px;
+        border-radius: 6px;
+    }
+
+    /* 🎨 MEJORA PREMIUM: scrollbar minimalista tipo Linear/Notion */
+    .custom-scroll::-webkit-scrollbar { width: 10px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
+        border-radius: 999px;
+        border: 3px solid transparent;
+        background-clip: padding-box;
+        transition: background .2s;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; background-clip: padding-box; border: 3px solid transparent; }
+
+    /* 🎨 MEJORA PREMIUM: selección de texto con color de marca */
+    ::selection { background: rgba(185,28,28,.18); color: #7f1d1d; }
+    body.dark-mode ::selection { background: rgba(248,113,113,.28); color: #fee2e2; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .toast-enter { animation: slideIn 0.3s ease-out; }
+    @keyframes pulse-rec { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+    .rec-pulse { animation: pulse-rec 1s ease-in-out infinite; }
+
+    /* 🎨 MEJORA PREMIUM: animación de entrada de la vista previa y cards */
+    @keyframes riseUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .rise-up { animation: riseUp .4s cubic-bezier(.2,.8,.2,1) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    html { scroll-behavior: smooth; }
+    .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+
+    /* 🌙 MODO OSCURO enriquecido */
+    body.dark-mode { background: #0b1120 !important; color: #e2e8f0 !important; }
+    body.dark-mode .bg-white { background: #111c33 !important; color: #e2e8f0 !important; }
+    body.dark-mode .bg-slate-50 { background: #1a2942 !important; color: #e2e8f0 !important; }
+    body.dark-mode .bg-slate-100 { background: #111c33 !important; }
+    body.dark-mode .text-slate-900,
+    body.dark-mode .text-slate-800,
+    body.dark-mode .text-slate-700 { color: #e2e8f0 !important; }
+    body.dark-mode .text-slate-600,
+    body.dark-mode .text-slate-500 { color: #cbd5e1 !important; }
+    body.dark-mode .text-slate-400 { color: #94a3b8 !important; }
+    body.dark-mode .border-slate-200,
+    body.dark-mode .border-slate-300 { border-color: #243352 !important; }
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea { background: #0b1120 !important; color: #e2e8f0 !important; border-color: #243352 !important; }
+    body.dark-mode input:focus,
+    body.dark-mode select:focus,
+    body.dark-mode textarea:focus { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239,68,68,.2) !important; }
+    body.dark-mode .document-card { background: #0f1a2e !important; border-color: #243352 !important; box-shadow: 0 20px 60px -20px rgba(0,0,0,.6) !important; }
+    body.dark-mode .bg-gradient-to-br { background-image: none !important; }
+    body.dark-mode .custom-scroll::-webkit-scrollbar-thumb { background: #334155; background-clip: padding-box; border: 3px solid transparent; }
+
+    /* 🎨 MEJORA PREMIUM: barra de progreso con brillo interno */
+    .progress-bar-container { height: 8px; background: #eef2f7; border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 2px rgba(15,23,42,.06); }
+    .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #7f1d1d, #b91c1c 40%, #ef4444 80%, #f87171);
+        transition: width .6s cubic-bezier(.2,.8,.2,1);
+        border-radius: 999px;
+        box-shadow: 0 0 12px rgba(239,68,68,.4), inset 0 1px 0 rgba(255,255,255,.3);
+        position: relative;
+    }
+    .progress-bar-fill::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+        animation: shimmer 2.2s infinite;
+    }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+    .typewriter-cursor::after { content: '|'; animation: blink 0.8s infinite; color: #b91c1c; font-weight: bold; }
+    @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+    /* 🔍 MODAL BÚSQUEDA — look command palette */
+    .search-modal-backdrop {
+        position: fixed; inset: 0;
+        background: radial-gradient(1200px 600px at 50% -10%, rgba(30,41,59,.55), rgba(15,23,42,.7));
+        backdrop-filter: blur(8px) saturate(120%);
+        -webkit-backdrop-filter: blur(8px) saturate(120%);
+        z-index: 200; display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
+    }
+    .search-modal-backdrop.active { display: flex; animation: fadeIn .2s ease-out; }
+    .search-result-item { cursor: pointer; transition: background .15s, transform .15s; }
+    .search-result-item:hover, .search-result-item.selected { background: #fef2f2; transform: translateX(2px); }
+    body.dark-mode .search-result-item:hover,
+    body.dark-mode .search-result-item.selected { background: #1a2942; }
+
+    .zoom-wrapper { transition: transform .3s ease; transform-origin: top center; }
+    .qr-container {
+        display: inline-block; padding: 10px; background: white;
+        border-radius: 14px; border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -8px rgba(15,23,42,.12);
+    }
+    .speaking-indicator { animation: pulse-rec 1s ease-in-out infinite; }
+    .input-error { border-color: #dc2626 !important; background-color: #fef2f2 !important; }
+    .input-valid { border-color: #16a34a !important; box-shadow: 0 0 0 3px rgba(22,163,74,.15) !important; }
+
+    /* 🎨 MEJORA PREMIUM: inputs con transición suave y focus glow */
+    input, select, textarea {
+        transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+        box-shadow: 0 0 0 3px rgba(185,28,28,.12), 0 1px 2px rgba(15,23,42,.04);
+        border-color: #dc2626;
+    }
+
+    /* 🎨 MEJORA PREMIUM: tarjetas con elevación al hover */
+    .card-hover { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15,23,42,.06), 0 12px 24px -6px rgba(15,23,42,.12), 0 24px 48px -12px rgba(15,23,42,.18); }
+
+    /* 🎨 MEJORA PREMIUM: botones con press effect */
+    button { transition: transform .12s ease, background-color .18s ease, box-shadow .18s ease, color .18s ease, border-color .18s ease; }
+    button:active:not(:disabled) { transform: scale(.97); }
+
+    /* 🎨 MEJORA PREMIUM: fondo ambientado para la vista previa (efecto "papel sobre mesa") */
+    .preview-stage {
+        background:
+            radial-gradient(1000px 500px at 20% 0%, rgba(185,28,28,.06), transparent 60%),
+            radial-gradient(800px 400px at 100% 100%, rgba(59,130,246,.05), transparent 60%),
+            linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+        border-radius: 18px;
+        padding: 8px;
+    }
+    body.dark-mode .preview-stage {
+        background: linear-gradient(180deg, #0b1120 0%, #0f1a2e 100%);
+    }
+
+    /* 🎨 MEJORA PREMIUM: sombra de papel multicapa para la hoja A4 */
+    .paper-shadow {
+        box-shadow:
+            0 0 0 1px rgba(15,23,42,.04),
+            0 1px 2px rgba(15,23,42,.05),
+            0 8px 20px -8px rgba(15,23,42,.12),
+            0 20px 48px -12px rgba(15,23,42,.15);
+        transition: box-shadow .3s ease;
+    }
+    .paper-shadow:hover {
+        box-shadow:
+            0 0 0 1px rgba(15,23,42,.05),
+            0 2px 4px rgba(15,23,42,.06),
+            0 12px 28px -8px rgba(15,23,42,.16),
+            0 28px 60px -14px rgba(15,23,42,.20);
+    }
+
+    /* 🎨 MEJORA PREMIUM: header con brillo superior sutil */
+    .header-glow { position: relative; }
+    .header-glow::before {
+        content: ''; position: absolute; inset: 0 0 auto 0; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+        pointer-events: none;
+    }
+
+    /* 🎨 MEJORA PREMIUM: divisores de sección con acento */
+    .section-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #e2e8f0 20%, #e2e8f0 80%, transparent);
+        margin: 1rem 0;
+    }
+    body.dark-mode .section-divider { background: linear-gradient(90deg, transparent, #243352 20%, #243352 80%, transparent); }
+
+    /* 🎨 MEJORA PREMIUM: estado vacío con estilo */
+    .empty-state {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 1.25rem 1rem; gap: .375rem;
+        border: 1.5px dashed #e2e8f0; border-radius: 12px;
+        color: #94a3b8; font-size: 11px; font-style: italic;
+        background: linear-gradient(180deg, #f8fafc, #ffffff);
+    }
+    .empty-state i { font-size: 1.25rem; opacity: .6; }
+    body.dark-mode .empty-state { border-color: #243352; background: #0f1a2e; color: #64748b; }
+
+    @media print {
+        .no-print { display: none !important; }
+        body { background: white !important; padding: 0 !important; font-size: 11pt; color: #000; }
+        .document-card { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; background: white !important; }
+        .print-header-footer { display: block !important; }
+        .header-img-container { margin-bottom: 1.2rem !important; text-align: left !important; }
+        .footer-img-container { margin-top: 2.5rem !important; }
+        .preview-stage { background: white !important; padding: 0 !important; border-radius: 0 !important; }
+    }
+
+/* Ancho inicial de barras de progreso (antes style="width: 0%" inline) */
+#progressFill, #crossrefProgressBar { width: 0%; }
+
+/* Logos: el ancho viene de variables CSS (cm) = mismo valor que usa la exportación Word */
+:root { --logo-header-ancho: 2.6cm; --logo-faculty-ancho: 3.2cm; --logo-footer-ancho: 10cm; }
+.logo { height: auto; max-width: 100%; flex-shrink: 0; }
+.logo-header  { width: var(--logo-header-ancho); height: var(--logo-header-alto, auto); }
+.logo-faculty { width: var(--logo-faculty-ancho); height: var(--logo-faculty-alto, auto); }
+.logo-footer  { width: var(--logo-footer-ancho); height: var(--logo-footer-alto, auto); max-width: 100%; }
+.footer-img-container { margin-top: auto !important; }
+@media print { .document-card { min-height: 100vh !important; display: flex !important; flex-direction: column !important; } }

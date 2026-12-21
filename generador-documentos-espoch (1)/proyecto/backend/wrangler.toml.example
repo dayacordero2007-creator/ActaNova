@@ -1,0 +1,10 @@
+# Copia este archivo como wrangler.toml (queda fuera de Git) para desplegar con la CLI:  npx wrangler deploy
+# La clave NO va aquí. Se guarda como secreto:  npx wrangler secret put ANTHROPIC_API_KEY
+name = "espoch-llamita"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Orígenes permitidos (separados por coma). Sin barra final.
+ALLOWED_ORIGIN = "https://TU-USUARIO.github.io"
+# MODEL = "claude-sonnet-5-5"
